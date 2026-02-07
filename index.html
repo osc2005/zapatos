@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapatos Pro </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+    <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="#">
+                <strong>👟 Zapatos Pro</strong>
+            </a>
+
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="#inicio">Inicio</a>
+                <a class="navbar-item" href="#calzado-deportivo">Calzados</a>
+                <a class="navbar-item" href="#contacto">Contáctanos</a>
+            </div>
+        </div>
+    </nav>
+    
+    <header class="hero-header" id="inicio">
+        <div class="hero-content">
+        </div>
+    </header>
+
+    <div id="app">
+        
+        <section id="inicio" class="hero is-small is-light">
+            <div class="hero-body has-text-centered">
+                <p class="title">Bienvenido a Zapatos Pro</p>
+            </div>
+        </section>
+
+        <section id="calzado-deportivo" class="section">
+            <div class="container">
+                <h2 class="title has-text-centered is-2 mb-6">Sneaker normales</h2>
+                
+                <div class="columns is-multiline">
+                    <div class="column is-12-mobile is-4-tablet is-3-desktop" v-for="zapato in productos" :key="zapato.id">
+                        <div class="card">
+                            <div class="card-image">
+                                <figure class="image is-4by3">
+                                    <img :src="zapato.img" :alt="zapato.nombre">
+                                </figure>
+                            </div>
+                            <div class="card-content">
+                                <div class="media mb-2">
+                                    <div class="media-content">
+                                        <p class="title is-5">{{ zapato.nombre }}</p>
+                                        <p class="subtitle is-6 has-text-danger"><strong>${{ zapato.precio }}</strong></p>
+                                    </div>
+                                </div>
+                                <div class="content">
+                                    <button class="button is-primary is-fullwidth">
+                                        <span class="icon">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </span>
+                                        <span>Agregar al carrito</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> </div>
+        </section>
+
+
+
+
+  <section id="calzado-especial" class="section has-background-dark">
+    <div class="container">
+        <h2 class="title has-text-centered has-text-warning is-2 mb-6"> Edición Especial </h2>
+        
+        <div class="columns is-multiline">
+            
+            <div class="column is-12-mobile is-4-tablet is-3-desktop" v-for="zapato in especiales" :key="zapato.id">
+                
+                <div class="card">
+                    <div class="card-image">
+                        <figure class="image is-4by3">
+                            <img :src="zapato.img" :alt="zapato.nombre">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <div class="media mb-2">
+                            <div class="media-content">
+                                <p class="title is-5">{{ zapato.nombre }}</p>
+                                <p class="subtitle is-6 has-text-warning"><strong>${{ zapato.precio }}</strong></p>
+                            </div>
+                        </div>
+                        <div class="content">
+                                    <button class="button is-primary is-fullwidth">
+                                        <span class="icon">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </span>
+                                        <span>Agregar al carrito</span>
+                                    </button>
+                                </div>
+                    </div>
+                </div>
+            </div> </div>
+    </div>
+</section>
+
+<section id="calzado-ninos" class="section has-background-info-light">
+    <div class="container">
+        <div class="has-text-centered mb-6">
+            <h2 class="title is-2"> Kids  </h2>
+            <p class="subtitle is-5">Resistencia y comodidad para los pequeños gigantes</p>
+        </div>
+        
+        <div class="columns is-multiline">
+            <div class="column is-12-mobile is-6-tablet is-3-desktop" v-for="kid in ninos" :key="kid.id">
+                <div class="card" style="border-radius: 15px; overflow: hidden; height: 100%;">
+                    <div class="card-image">
+                        <figure class="image is-4by3">
+                            <img :src="kid.img" :alt="kid.nombre" style="object-fit: cover;">
+                        </figure>
+                        <div class="tags has-addons is-absolute" style="top: 10px; right: 10px;" v-if="kid.velcro">
+                            <span class="tag is-warning is-light"><b>Velcro</b></span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="content has-text-centered">
+                            <p class="title is-5 mb-1">{{ kid.nombre }}</p>
+                            <p class="subtitle is-7 has-text-grey">{{ kid.tipo }}</p>
+                         
+                         <div class="content">
+                                    <button class="button is-primary is-fullwidth">
+                                        <span class="icon">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </span>
+                                        <span>Agregar al carrito</span>
+                                    </button>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    </div> <section id="contacto">
+        <footer class="footer has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">Zapatos pro!</h4>
+                        <p>Especialistas en Calzado deportivo el Best Better</p>
+                    </div>
+                    
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contáctanos</h4>
+                        <p>
+                            <i class="fas fa-envelope"></i> <a href="mailto:contacto@ticlogistica.com">contacto@ticlogistica.com</a><br>
+                            <i class="fas fa-phone"></i> <a href="tel:+50499741523">+504 9974-1523</a>
+                        </p>
+                    </div>
+                    
+                    <div class="column is-4">
+                        <h4 class="title is-5">Redes Sociales</h4>
+                        <div class="buttons is-centered">
+                            <a href="#" class="button is-twitter">
+                                <span class="icon"><i class="fab fa-twitter"></i></span>
+                            </a>
+                            <a href="#" class="button is-facebook">
+                                <span class="icon"><i class="fab fa-facebook"></i></span>
+                            </a>
+                            <a href="#" class="button is-instagram">
+                                <span class="icon"><i class="fab fa-instagram"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content has-text-centered mt-5">
+                    <p>
+                        <strong>Zapatos Pro</strong> © 2026. Todos los derechos reservados.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            if ($navbarBurgers.length > 0) {
+                $navbarBurgers.forEach( el => {
+                    el.addEventListener('click', () => {
+                        const target = el.dataset.target;
+                        const $target = document.getElementById(target);
+                        el.classList.toggle('is-active');
+                        $target.classList.toggle('is-active');
+                    });
+                });
+            }
+        });
+    </script>
+
+    <script src="Js/javascr.js"></script>
+</body>
+</html>

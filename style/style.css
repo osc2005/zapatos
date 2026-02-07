@@ -1,0 +1,93 @@
+@import "https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css";
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar{
+    width: 100%;   
+    background-color: black;
+ 
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.navbar-item{
+    color: white;
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-item:hover{
+    background-color: rgb(43, 38, 38);
+}
+
+.hero-header {
+    height: 100vh;
+    min-height: 600px;
+    width: 100%;
+    background: 
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtcx-ovtPDpTxhbdCFX9kKZZMW2P2bGYEYIg&s") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: heroBgZoom 1.8s ease forwards;
+    padding-top: 80px;
+}
+
+.hero-content {
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    opacity: 0;
+    animation: fadeIn 1.4s ease forwards;
+    animation-delay: 0.4s;
+    color: #ffb800;
+}
+
+.hero-content h1 {
+    font-size: 60px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: zoomIn 1.2s ease forwards, softGlow 2.5s ease-in-out infinite alternate;
+    animation-delay: 0.7s;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.hero-content h1 span {
+    color: #ffb800;
+    display: block;
+    font-size: 50px;
+}
+
+.hero-btn {
+    background: #ffb800;
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: black;
+    transition: .3s ease;
+    opacity: 0;
+    animation: popIn 0.9s ease forwards;
+    animation-delay: 1.2s;
+    border-radius: 8px;
+}
+
+.hero-btn:hover {
+    background: #e6a200;
+    transform: scale(1.06);
+    box-shadow: 0 10px 20px rgba(255, 184, 0, 0.3);
+}
